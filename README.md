@@ -25,3 +25,12 @@
 **Datos y uso.** `value`, `key`, otros encabezados y mensajes de excepción de texto libre nunca se envían a Jev. Prepare el JSON con su consumidor o exportador DLQ; esta versión no se conecta directamente al broker. Instale `python3 -m pip install -r requirements.txt`, ejecute `python3 app.py --demo` y, con `TYPESAFE_API_KEY` en el entorno, `python3 app.py --input ruta/al/lote.json`. Cada grupo genera una llamada Jev; pruebas: `python3 -m unittest discover -s tests -v`.
 
 MIT · v0.1.0
+
+
+## Mise à jour / Update / Actualización
+
+Des valeurs contradictoires pour un en-tête de contexte bloquent la revue automatique du groupe.
+
+Reject conflicting duplicate error-context headers. Identical repetitions remain accepted.
+
+Rechazar encabezados duplicados con contexto contradictorio. Se aceptan repeticiones idénticas.
