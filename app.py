@@ -19,7 +19,16 @@ def header_map(record):
     if isinstance(headers, list):
         if any(not isinstance(pair, list) or len(pair) != 2 for pair in headers):
             raise InputError("invalid_headers")
-        headers = dict(headers)
+        selected_headers = {}
+        selected_names = {PREFIX + key for key in ("connector.name", "stage", "exception.class.name")}
+        for name, value in headers:
+            if not isinstance(name, str):
+                raise InputError("invalid_headers")
+            if name in selected_names:
+                if name in selected_headers and selected_headers[name] != value:
+                    raise InputError("conflicting_error_context")
+                selected_headers[name] = value
+        headers = selected_headers
     if not isinstance(headers, dict):
         raise InputError("invalid_headers")
     selected = {}
