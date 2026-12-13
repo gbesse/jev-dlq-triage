@@ -20,7 +20,9 @@ def header_map(record):
         if any(not isinstance(pair, list) or len(pair) != 2 for pair in headers):
             raise InputError("invalid_headers")
         selected_headers = {}
-        selected_names = {PREFIX + key for key in ("connector.name", "stage", "exception.class.name")}
+        selected_names = {
+            PREFIX + key for key in ("connector.name", "stage", "exception.class.name")
+        }
         for name, value in headers:
             if not isinstance(name, str):
                 raise InputError("invalid_headers")
